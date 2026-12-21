@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer Dashboard | GrainFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <a class="logo dashboard-logo" href="index.html">🌾 GrainFlow</a>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Farmer view</a>
+    </nav>
+</header>
+
+<main class="officer-page">
+    <section class="officer-heading">
+        <div>
+            <p class="dashboard-eyebrow">PROCUREMENT CENTRE</p>
+            <h1>Officer dashboard</h1>
+            <p class="dashboard-subtitle">Manage farmer records, procurement decisions and live queues.</p>
+            <p class="dashboard-subtitle" id="officerWelcome">Welcome, Officer. You are signed in.</p>
+        </div>
+        <div class="officer-controls">
+            <button type="button" class="officer-refresh" id="refreshBookings">Refresh bookings</button>
+            <button type="button" class="officer-refresh" id="openOfficerRegistration">Register Token</button>
+            <button type="button" class="officer-logout" id="officerLogout">Sign out</button>
+        </div>
+    </section>
+
+    <section class="officer-summary" aria-label="Token summary">
+        <article>
+            <span>Registered tokens</span>
+            <strong id="officerTotal">—</strong>
+        </article>
+        <article>
+            <span>Pending</span>
+            <strong id="officerPending">—</strong>
+        </article>
+        <article>
+            <span>Accepted</span>
+            <strong id="officerAccepted">—</strong>
+        </article>
+        <article>
+            <span>Rejected</span>
+            <strong id="officerRejected">—</strong>
+        </article>
+        <article>
+            <span>Total grain quantity</span>
+            <strong id="officerQuantity">—</strong>
+        </article>
+        <article>
+            <span>In progress</span>
+            <strong id="officerProgress">—</strong>
+        </article>
+        <article>
+            <span>Completed</span>
+            <strong id="officerCompleted">—</strong>
+        </article>
+    </section>
+
+    <section class="officer-queue" aria-labelledby="officerQueueTitle">
+        <div class="officer-queue-heading">
+            <div>
+                <p class="dashboard-eyebrow">LIVE QUEUE</p>
+                <h2 id="officerQueueTitle">Procurement queue</h2>
+                <p class="dashboard-subtitle">Track active tokens for a procurement date.</p>
+            </div>
+            <label for="officerQueueDate">Procurement date
+                <select id="officerQueueDate"></select>
+            </label>
+        </div>
+        <div class="officer-queue-summary">
+            <article>
+                <span>Current token</span>
+                <strong id="queueCurrentToken">-</strong>
+            </article>
+            <article>
+                <span>Waiting farmers</span>
+                <strong id="queueWaitingCount">0</strong>
+            </article>
+            <article>
+                <span>Estimated wait (last token)</span>
+                <strong id="queueEstimatedWait">0 min</strong>
+            </article>
+        </div>
+        <p class="officer-queue-note">Estimate uses 5 minutes per active farmer ahead. Rejected and completed tokens leave the queue.</p>
+        <div class="officer-table-scroll">
+            <table class="officer-table officer-queue-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Position</th>
+                        <th scope="col">Token</th>
+                        <th scope="col">Farmer</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Estimated wait</th>
+                    </tr>
+                </thead>
+                <tbody id="officerQueue"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="officer-bookings" aria-labelledby="bookingsTitle">
+        <div class="officer-bookings-heading">
+            <div>
+                <h2 id="bookingsTitle">Procurement records</h2>
+                <p>Accept or reject new bookings, then track accepted deliveries.</p>
+            </div>
+            <div class="officer-record-filters">
+                <label for="officerSearch">Search by name or token
+                    <input id="officerSearch" type="search" placeholder="e.g. Rani or GF0001">
+                </label>
+                <label for="officerStatusFilter">Status
+                    <select id="officerStatusFilter">
+                        <option value="All">All approval statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Accepted">Accepted</option>
+                        <option value="Rejected">Rejected</option>
+                        <option value="procurement:Waiting">Procurement: Waiting</option>
+                        <option value="procurement:In Progress">Procurement: In progress</option>
+                        <option value="procurement:Completed">Procurement: Completed</option>
+                    </select>
+                </label>
+            </div>
+        </div>
+        <p id="officerMessage" class="officer-message" role="status" aria-live="polite">Loading bookings...</p>
+        <a id="officerCreatedFarmerLink" class="officer-farmer-dashboard-link" hidden target="_blank" rel="noopener"></a>
+        <div class="officer-table-scroll">
+            <table class="officer-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Token</th>
+                        <th scope="col">Farmer</th>
+                        <th scope="col">Grain</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Village</th>
+                        <th scope="col">Approval status</th>
+                        <th scope="col">Procurement</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="officerBookings"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<dialog id="officerDetailsDialog" class="officer-details-dialog" aria-labelledby="officerDetailsTitle">
+    <div class="officer-details-heading">
+        <h2 id="officerDetailsTitle">Token details</h2>
+        <button type="button" class="officer-details-close" id="closeOfficerDetails" aria-label="Close details">×</button>
+    </div>
+    <dl class="officer-details-list">
+        <div><dt>Token Number</dt><dd id="detailsToken">-</dd></div>
+        <div><dt>Farmer Name</dt><dd id="detailsName">-</dd></div>
+        <div><dt>Mobile Number</dt><dd id="detailsMobile">-</dd></div>
+        <div><dt>Village</dt><dd id="detailsVillage">-</dd></div>
+        <div><dt>Grain Type</dt><dd id="detailsGrain">-</dd></div>
+        <div><dt>Quantity</dt><dd id="detailsQuantity">-</dd></div>
+        <div><dt>Preferred Date</dt><dd id="detailsDate">-</dd></div>
+        <div><dt>Approval Status</dt><dd id="detailsApprovalStatus">-</dd></div>
+        <div><dt>Procurement Status</dt><dd id="detailsProcurementStatus">-</dd></div>
+    </dl>
+</dialog>
+<dialog id="officerRegistrationDialog" class="officer-details-dialog" aria-labelledby="officerRegistrationTitle">
+    <div class="officer-details-heading">
+        <h2 id="officerRegistrationTitle">Register farmer token</h2>
+        <button type="button" class="officer-details-close" id="closeOfficerRegistration" aria-label="Close registration form">×</button>
+    </div>
+    <form id="officerRegistrationForm" class="officer-register-form">
+        <label for="officerFarmerName">Farmer name
+            <input id="officerFarmerName" name="name" type="text" required maxlength="100">
+        </label>
+        <label for="officerFarmerMobile">Mobile number
+            <input id="officerFarmerMobile" name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required>
+        </label>
+        <label for="officerFarmerVillage">Village
+            <input id="officerFarmerVillage" name="village" type="text" required maxlength="100">
+        </label>
+        <label for="officerFarmerGrain">Grain type
+            <select id="officerFarmerGrain" name="grain" required>
+                <option value="">Select grain</option>
+                <option value="Paddy">Paddy</option>
+                <option value="Wheat">Wheat</option>
+                <option value="Maize">Maize</option>
+                <option value="Other">Other</option>
+            </select>
+        </label>
+        <label for="officerFarmerQuantity">Quantity (quintals)
+            <input id="officerFarmerQuantity" name="quantity" type="number" min="1" step="1" required>
+        </label>
+        <label for="officerFarmerDate">Preferred date
+            <input id="officerFarmerDate" name="date" type="date" required>
+        </label>
+        <p id="officerRegistrationMessage" class="officer-register-error" role="alert" aria-live="polite"></p>
+        <div class="officer-register-actions">
+            <button type="button" class="officer-action officer-action-details" id="cancelOfficerRegistration">Cancel</button>
+            <button type="submit" class="officer-action officer-action-accept" id="submitOfficerRegistration">Register token</button>
+        </div>
+    </form>
+</dialog>
+<dialog id="officerRejectDialog" class="officer-details-dialog" aria-labelledby="officerRejectTitle">
+    <div class="officer-details-heading">
+        <h2 id="officerRejectTitle">Reject token <span id="rejectTokenNumber"></span></h2>
+        <button type="button" class="officer-details-close" id="closeOfficerRejectDialog" aria-label="Close rejection form">×</button>
+    </div>
+    <form id="officerRejectForm" class="officer-reject-form">
+        <label for="officerRejectReason">Rejection reason (required)</label>
+        <textarea id="officerRejectReason" name="reason" rows="4" maxlength="500" required></textarea>
+        <p id="officerRejectError" class="officer-reject-error" role="alert"></p>
+        <div class="officer-reject-actions">
+            <button type="button" class="officer-action officer-action-details" id="cancelOfficerReject">Cancel</button>
+            <button type="submit" class="officer-action officer-action-reject" id="confirmOfficerReject">Confirm rejection</button>
+        </div>
+    </form>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer Sign In | GrainFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <a class="logo dashboard-logo" href="index.html">🌾 GrainFlow</a>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+
+<main class="registration">
+    <section class="registration-box officer-login-box">
+        <h1>Officer sign in</h1>
+        <p>Sign in to review farmer registrations and manage procurement.</p>
+        <form id="officerLoginForm">
+            <label for="officerUsername">Username</label>
+            <input id="officerUsername" name="username" type="text" autocomplete="username" required>
+            <label for="officerPassword">Password</label>
+            <input id="officerPassword" name="password" type="password" autocomplete="current-password" required>
+            <button type="submit" class="primary-btn" id="officerLoginBtn">Sign in</button>
+        </form>
+        <p id="officerLoginMessage" role="alert" aria-live="polite"></p>
+    </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

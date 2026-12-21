@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Token | GrainFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌾 GrainFlow</div>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <section class="token-section">
+        <div class="token-card">
+
+            <div class="success-icon">✓</div>
+
+            <h1>Registration Successful!</h1>
+            <p>Your grain procurement registration is complete.</p>
+
+            <div class="token-number">
+                <span>Your Token Number</span>
+                <h2 id="tokenNumber">GF0000</h2>
+            </div>
+
+            <div class="farmer-details">
+                <h3>Farmer Details</h3>
+
+                <p><strong>Name:</strong> <span id="farmerName"></span></p>
+                <p><strong>Mobile:</strong> <span id="farmerMobile"></span></p>
+                <p><strong>Village:</strong> <span id="farmerVillage"></span></p>
+                <p><strong>Grain:</strong> <span id="farmerGrain"></span></p>
+                <p><strong>Quantity:</strong> <span id="farmerQuantity"></span> quintals</p>
+                <p><strong>Preferred Date:</strong> <span id="farmerDate"></span></p>
+            </div>
+
+            <div class="waiting-status">
+                <span>Approval status</span>
+                <strong id="tokenStatus">Pending</strong>
+                <p id="tokenStatusMessage">Your token is waiting for officer approval.</p>
+            </div>
+            <a href="dashboard.html" class="home-link">
+    View Farmer Dashboard →
+</a>
+
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

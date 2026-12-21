@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard | GrainFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <a class="logo dashboard-logo" href="index.html">🌾 GrainFlow</a>
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="officer.html">Officer desk</a>
+    </nav>
+</header>
+
+<main class="dashboard-page">
+    <section class="dashboard-heading">
+        <div>
+            <p class="dashboard-eyebrow">FARMER DASHBOARD</p>
+            <h1>Your procurement overview</h1>
+            <p class="dashboard-subtitle">Track your booking and stay up to date with the queue.</p>
+        </div>
+        <a href="register.html" class="dashboard-new-booking">＋ New booking</a>
+    </section>
+
+    <section class="dashboard-overview" aria-label="Booking overview">
+        <article class="dashboard-token-card">
+            <div class="dashboard-token-top">
+                <span class="dashboard-token-label">YOUR DIGITAL TOKEN</span>
+                <span class="dashboard-status"><span class="status-dot"></span><span>Approval</span><strong id="dashStatus">Pending</strong></span>
+            </div>
+            <h2 id="dashToken">GF0000</h2>
+            <p id="approvalMessage" class="approval-message">Your token is waiting for officer approval.</p>
+            <p>Keep this token handy at the procurement centre.</p>
+            <div class="dashboard-token-date">
+                <span>Procurement date</span>
+                <strong id="dashDate">-</strong>
+            </div>
+        </article>
+
+        <article class="dashboard-farmer-card">
+            <div class="dashboard-card-heading">
+                <span class="dashboard-card-icon" aria-hidden="true">🌾</span>
+                <div>
+                    <h2>Booking details</h2>
+                    <p>Your registered grain information</p>
+                </div>
+            </div>
+            <div class="dashboard-details">
+                <div>
+                    <span class="dashboard-detail-label">Farmer name</span>
+                    <strong id="dashName">-</strong>
+                </div>
+                <div>
+                    <span class="dashboard-detail-label">Grain type</span>
+                    <strong id="dashGrain">-</strong>
+                </div>
+                <div class="dashboard-detail-quantity">
+                    <span class="dashboard-detail-label">Quantity</span>
+                    <strong id="dashQuantity">-</strong>
+                </div>
+                <div>
+                    <span class="dashboard-detail-label">Procurement progress</span>
+                    <strong id="dashProcurementStatus">Waiting</strong>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="queue-box" aria-labelledby="queueTitle">
+        <div class="queue-header">
+            <div>
+                <p class="dashboard-eyebrow">QUEUE TRACKING</p>
+                <h2 id="queueTitle">Your place in line</h2>
+                <p class="dashboard-subtitle">A clear view of your wait for the selected date.</p>
+            </div>
+            <span class="queue-live"><span class="status-dot"></span>Queue status</span>
+        </div>
+
+        <div class="queue-stats">
+            <div>
+                <h3>Your position</h3>
+                <p id="queuePosition">-</p>
+            </div>
+            <div>
+                <h3>Farmers ahead</h3>
+                <p id="farmersAhead">-</p>
+            </div>
+            <div>
+                <h3>Estimated wait</h3>
+                <p id="waitingTime">-</p>
+            </div>
+        </div>
+        <p class="queue-note">Estimated waiting time is based on 5 minutes per farmer ahead.</p>
+    </section>
+
+    <section class="queue-box farmer-notifications" aria-labelledby="notificationsTitle">
+        <div class="queue-header">
+            <div>
+                <p class="dashboard-eyebrow">FARMER NOTIFICATIONS</p>
+                <h2 id="notificationsTitle">Approval updates</h2>
+                <p class="dashboard-subtitle">Notifications for your token appear here automatically.</p>
+            </div>
+            <span class="notification-current-status">Current status: <strong id="notificationApprovalStatus">Pending</strong></span>
+        </div>
+        <p id="notificationsMessage" class="notification-message" role="status" aria-live="polite">Loading notifications...</p>
+        <div id="farmerNotifications" class="farmer-notification-list" aria-live="polite"></div>
+    </section>
+
+    <footer class="dashboard-footer">
+        <span>Need to update your booking?</span>
+        <a href="register.html">Create a new booking <span aria-hidden="true">→</span></a>
+    </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
